@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 健康生活設計藍圖</title>
+<link rel="stylesheet" href="style.css?v=82">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="brand">AI 健康生活設計藍圖</span>
+    <nav class="tabs" role="tablist" aria-label="切換版面">
+      <button role="tab" id="tab-poster" aria-controls="poster" data-view="poster">A3 海報</button>
+      <button role="tab" id="tab-blueprint" aria-controls="blueprint" data-view="blueprint">A4 藍圖</button>
+      <button role="tab" id="tab-record" aria-controls="record" data-view="record">AI 實作紀錄</button>
+      <button role="tab" id="tab-dataset" aria-controls="dataset" data-view="dataset">資料集</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ A3 海報 ============ -->
+<section id="poster" class="view poster" role="tabpanel" aria-labelledby="tab-poster">
+  <div class="poster-head">
+    <h1>AI 健康生活設計藍圖</h1>
+    <p class="subtitle">觀察飲食對血糖和 GPT 的影響</p>
+  </div>
+
+  <ol class="flow">
+    <li class="card">
+      <div class="step"><span>1</span>我是誰</div>
+      <div class="kpis">
+        <div class="kpi"><b>5,800</b><small>平均步／日</small></div>
+        <div class="kpi"><b>6.3</b><small>小時睡眠（24 晚平均）</small></div>
+        <div class="kpi"><b class="over">27.2</b><small>BMI</small></div>
+      </div>
+      <p>10/24–11/16 平均約 23:40 入睡、06:23 起床；步數為 6–11 月有紀錄日的平均；BMI <span class="over">27.2</span>、腰圍 <span class="over">96</span> 公分（9/06 新生體檢）。</p>
+    </li>
+
+    <li class="card">
+      <div class="step"><span>2</span>我的問題</div>
+      <p class="lead">9/06 新生體檢，兩項高於參考值</p>
+      <ul class="flags">
+        <li><span class="flag" aria-hidden="true">▲</span>空腹血糖 <b class="over">103</b> <small>參考 70–99 mg/dL</small></li>
+        <li><span class="flag" aria-hidden="true">▲</span>GPT <b class="over">115</b> <small>參考 10–50 U/L</small></li>
+      </ul>
+      <p class="note">新生體檢與家醫科複檢綜合結果：無 B 型、C 型肝炎，非代謝症候群。</p>
+    </li>
+
+    <li class="card">
+      <div class="step"><span>3</span>我的資料</div>
+      <ol class="timeline">
+        <li><time>9/06</time>新生體檢</li>
+        <li><time>10/05</time>開始戴手環 300C</li>
+        <li class="hl"><time>10/15</time>開始調整飲食</li>
+        <li><time>10/23</time>手環疲勞指數與感受不符，加戴 Apple Watch</li>
+        <li><time>11/16</time>家醫科複檢</li>
+      </ol>
+    </li>
+
+    <li class="card wide">
+      <div class="step"><span>4</span>AI 發現</div>
+      <ul class="findings">
+        <li><b>手環白天 HRV 多半受雜訊影響</b>：一般而言睡眠中 HRV 較高，Apple 符合，手環卻白天較高。</li>
+      </ul>
+      <figure class="chart-fig">
+        <figcaption>各時段 HRV（RMSSD，毫秒，中位數；兩裝置同期 10/23–11/28）</figcaption>
+        <div class="legend" aria-hidden="true">
+          <span><i class="sw s1"></i>Apple Watch</span><span><i class="sw s2"></i>手環 300C</span>
+        </div>
+        <div class="chart" id="hrvChart" role="img" aria-label="各時段 HRV（10/23–11/28）：Apple Watch 夜間與清晨 24 至 27、白天 15 至 19 毫秒；手環 300C 夜間與清晨 32 至 37、白天 49 至 56 毫秒，方向相反"></div>
+        <details class="tbl"><summary>表格檢視</summary><div id="hrvTable"></div></details>
+      </figure>
+    </li>
+
+    <li class="card">
+      <div class="step"><span>5</span>我的設計</div>
+      <ol class="order">
+        <li><span class="ico" aria-hidden="true">🥬</span>先吃菜</li>
+        <li><span class="ico" aria-hidden="true">🐟</span>再吃魚、蛋、肉</li>
+        <li><span class="ico" aria-hidden="true">🍚</span>最後吃飯</li>
+      </ol>
+      <p><span aria-hidden="true">🍠</span> 偶爾以地瓜取代白飯<br><span aria-hidden="true">🍱</span> 自助餐白飯只要一半<br><span aria-hidden="true">🍤</span> 少吃勾芡類、油炸食物<br><span aria-hidden="true">🍗</span> 優先選擇白肉、去皮<br><span aria-hidden="true">🍵</span> 飲用開水、無糖豆漿或無糖綠茶</p>
+    </li>
+
+    <li class="card wide">
+      <div class="step"><span>6</span>我的改變 <small>11/16</small></div>
+      <div class="ba-wrap">
+      <div class="ba-grid">
+        <figure class="chart-fig"><figcaption>GPT（U/L）</figcaption><div class="chart" id="gptChart" role="img" aria-label="GPT 由 115 降為 76，參考上限 50"></div></figure>
+        <figure class="chart-fig"><figcaption>空腹血糖（mg/dL）</figcaption><div class="chart" id="gluChart" role="img" aria-label="空腹血糖由 103 變 101，參考上限 99"></div></figure>
+      </div>
+      <table class="ba">
+        <thead><tr><th>指標</th><th>9/06</th><th>11/16</th><th>判讀</th></tr></thead>
+        <tbody>
+          <tr><td>GPT</td><td class="over">115</td><td><b class="over">76</b></td><td>↓ 34%，仍高於參考值</td></tr>
+          <tr><td>空腹血糖</td><td class="over">103</td><td class="over">101</td><td>差距很小</td></tr>
+          <tr><td>每日步數<br><small>有紀錄日平均</small></td><td>5,722<br><small>9/06–10/14</small></td><td>5,516<br><small>10/15–11/16</small></td><td>活動量相近</td></tr>
+          <tr><td>入睡時間<br><small>手環心率估計</small></td><td>23:27<br><small>10/05–10/14</small></td><td>23:41<br><small>10/15–11/15</small></td><td>無熬夜跡象</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="caveat">改變的是飲食；步數與入睡時間用來檢查活動量、熬夜是否造成干擾。只有兩次檢驗，無法確定因果 → 約 3 個月後再驗 HbA1c 與 GPT。</p>
+    </li>
+  </ol>
+
+  <p class="footline">AI 幫我整理資料及數據、提出方法；診斷則交給醫師與更多醫療報告。</p>
+</section>
+
+<!-- ============ A4 藍圖 ============ -->
+<section id="blueprint" class="view blueprint" role="tabpanel" aria-labelledby="tab-blueprint" hidden>
+  <div class="sheet">
+    <header class="sheet-head">
+      <h1 class="one-line">我的 AI 健康藍圖 <small>觀察飲食對血糖和 GPT 的影響</small></h1>
+      <p>資料期間：新生體檢 9/06、家醫科複檢 11/16；iPhone 步數 6/01–11/29；手環 300C 10/05–11/28；Apple Watch 10/23–11/29</p>
+    </header>
+
+    <div class="bp-grid">
+      <article class="bp">
+        <h2><span>1</span>我是誰：我的生活型態／目前狀態</h2>
+        <ul>
+          <li>步數：6 月至 11 月有紀錄的日子平均每天約 5,800 步，各月平均在 5,400–6,300 步之間（iPhone 紀錄）。</li>
+          <li>睡眠：Apple Watch 紀錄（10/24–11/16，共 24 晚）平均約 23:40 入睡、06:23 起床，平均每晚睡約 6.3 小時，個別夜晚不同。</li>
+          <li>體位：BMI <span class="over">27.2</span>、腰圍 <span class="over">96</span> 公分（9/06 新生體檢）。</li>
+          <li>9/06 新生體檢：空腹血糖 <span class="over">103</span> mg/dL（參考值 70–99）、GPT <span class="over">115</span> U/L（參考值 10–50），兩項皆高於參考值；血壓 123/<span class="over">83</span>（依 2022 年新標準 130/80，舒張壓已達高血壓範圍；舊標準為 140/90）。</li>
+          <li>新生體檢與家醫科複檢綜合結果：無 B 型、C 型肝炎，非代謝症候群。</li>
+        </ul>
+      </article>
+
+      <article class="bp">
+        <h2><span>2</span>我的資料與問題：資料告訴我的 3 項重要發現</h2>
+        <ol>
+          <li><b>血糖與肝功能指標高於參考值</b>：空腹血糖略高、GPT 明顯偏高，是我最需要注意的地方。</li>
+          <li><b>活動量前後相近</b>：手機步數平均每天 5,722 步（飲食調整前）與 5,516 步（調整後）。</li>
+          <li><b>有紀錄的夜晚沒有熬夜跡象</b>：以手環心率估計，平均約 23:27（調整前）與 23:41（調整後）入睡。</li>
+        </ol>
+        <p>步數與睡眠不是改變的目標，而是用來檢查活動量與熬夜是否干擾血糖和 GPT；這段期間主要改變的是飲食。</p>
+      </article>
+
+      <article class="bp span2">
+        <h2><span>3</span>AI 的發現：AI 幫我看到原本沒注意到的事</h2>
+        <p><b>手環 300C 不是每項數據都可信</b>：手環的疲勞指數常與實際感受不符，因此加戴 Apple Watch，由 AI 比較兩個裝置的資料。</p>
+        <ul>
+          <li><b>心率</b>：兩裝置的趨勢一致，可以互相印證。</li>
+          <li><b>HRV（心率變異性，以 RMSSD 比較）</b>：一般而言睡眠中較高、白天較低。Apple Watch 符合（凌晨與清晨約 24–27 毫秒，白天約 15–19 毫秒）；手環相反（凌晨與清晨約 32–37 毫秒，白天約 49–56 毫秒），心跳間隔也呈雜訊特徵，因此手環白天的 HRV 多半受到心跳偵測誤差造成的雜訊所影響，故手環的 HRV 皆不採用。</li>
+          <li><b>血氧</b>：兩裝置都顯示穩定；但手環的讀值幾乎固定不變，難以反映細微變化。</li>
+          <li><b>HRV 的計算</b>：手環的 HRV 分數沒有公開算法，也和常見的換算公式 20 × ln(RMSSD) 多半不相符，因此捨棄不用；改由 AI 用手環的心跳間隔（RRI），依 RMSSD 的標準公式重新計算 HRV，再與 Apple Watch 的 RMSSD 比較。手環白天 HRV 異常，推測可能是量測失真造成的。</li>
+        </ul>
+      </article>
+
+      <article class="bp">
+        <h2><span>4</span>我的改變：未來最想改變的一件事</h2>
+        <p class="goal"><b>目標</b>：讓空腹血糖與 GPT 回到參考範圍。</p>
+        <p class="big">把「先吃菜 → 再吃魚、蛋、肉 → 最後吃飯」變成長期習慣。</p>
+        <p class="muted">目前已做到：10/15 起依 AI 建議調整飲食（見第 6 項）。</p>
+        <p class="muted">約 3 個月後再驗 HbA1c 與 GPT，確認是否真的改善。</p>
+      </article>
+
+      <article class="bp">
+        <h2><span>5</span>AI 的協助：AI 每天如何協助我</h2>
+        <ul>
+          <li>拿到新生體檢報告時，AI 解讀數值，提出「先吃菜 → 再吃魚、蛋、肉 → 最後吃飯」、以地瓜取代部分白飯等做法。</li>
+          <li>整理手錶與手機資料，檢查睡眠、步數、靜息心率是否穩定。</li>
+          <li>比對調整前後，提醒我哪些變化可以下結論、哪些不行。</li>
+        </ul>
+      </article>
+
+      <article class="bp">
+        <h2><span>6</span>我的行動：AI 如何幫助我有具體行動</h2>
+        <ul>
+          <li>10/15 起，依「菜 → 蛋白質 → 飯」的順序進食，偶爾以地瓜取代米飯。</li>
+          <li>其他飲食調整：自助餐白飯只要一半；少吃勾芡類、油炸食物；優先選擇白肉、去皮；飲用開水、無糖豆漿或無糖綠茶。</li>
+        </ul>
+      </article>
+
+      <article class="bp">
+        <h2><span>7</span>什麼事我不會交給 AI 決定？</h2>
+        <ul>
+          <li><b>疾病診斷與用藥</b>：檢驗數值代表什麼、要不要治療，交給醫師判斷。</li>
+          <li><b>因果結論</b>：AI 可以幫我整理資料，但「GPT 下降是不是飲食造成的」，只有兩次檢驗無法確定，我不會只聽 AI 就下結論。</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AI 實作紀錄 ============ -->
+<section id="record" class="view record" role="tabpanel" aria-labelledby="tab-record" hidden>
+  <!-- RECORD:BEGIN（由 sync_record.js 自 04_AI實作紀錄.md 產生，請勿手改） -->
+  <div class="sheet record-sheet">
+    <header class="sheet-head">
+      <h1>AI 實作紀錄</h1>
+      <p>資料期間：新生體檢 9/06、家醫科複檢 11/16；iPhone 步數 6/01–11/29；手環 300C 10/05–11/28；Apple Watch 10/23–11/29</p>
+      <p>數據來源：新生體檢與家醫科複檢報告、Apple 健康匯出檔（iPhone 步數；Apple Watch 睡眠、靜息心率）、手環 300C 匯出檔</p>
+    </header>
+    <nav class="rec-toc" aria-label="章節">
+      <button type="button" data-target="rec-1">時間軸</button>
+      <button type="button" data-target="rec-2">7 天 Baseline（調整前）</button>
+      <button type="button" data-target="rec-3">Prompt 紀錄與 AI 分析</button>
+      <button type="button" data-target="rec-4">14 天行動紀錄</button>
+      <button type="button" data-target="rec-5">Before／After</button>
+      <button type="button" data-target="rec-6">AI 錯誤案例</button>
+      <button type="button" data-target="rec-7">加分題</button>
+      <button type="button" data-target="rec-8">個人反思</button>
+    </nav>
+    <section class="rec-sec" id="rec-1">
+    <h2>一、時間軸</h2>
+    <div class="tbl-wrap"><table class="rec">
+<thead><tr><th>日期</th><th>事件</th></tr></thead>
+<tbody>
+<tr><td class="k">2026/09/06</td><td>新生體檢</td></tr>
+<tr><td class="k">2026/09/06–10/14</td><td>尚未調整（約 5.5 週）</td></tr>
+<tr><td class="k">2026/10/05</td><td>開始配戴手環 300C</td></tr>
+<tr><td class="k">2026/10 月中</td><td>取得新生體檢報告，請 AI 解讀並提出建議</td></tr>
+<tr><td class="k"><b>2026/10/15</b></td><td><b>開始調整飲食：進食順序、偶爾以地瓜取代米飯等</b></td></tr>
+<tr><td class="k">2026/10/23 起</td><td>300C 的疲勞指數常與自己的感受不一致，加戴 Apple Watch 交叉比對；開始有睡眠紀錄</td></tr>
+<tr><td class="k">2026/11/16</td><td>家醫科複檢</td></tr>
+</tbody></table></div>
+    <h3>9/06 新生體檢（醫療級數據）</h3>
+    <div class="tbl-wrap"><table class="rec">
+<thead><tr><th>項目</th><th>數值</th><th>參考值</th></tr></thead>
+<tbody>
+<tr><td class="k">空腹血糖</td><td><span class="over">103</span> mg/dL</td><td>70–99</td></tr>
+<tr><td class="k">GPT</td><td><span class="over">115</span> U/L</td><td>10–50</td></tr>
+<tr><td class="k">BMI</td><td><span class="over">27.2</span></td><td>≥ 18.5 且 &lt; 24</td></tr>
+<tr><td class="k">腰圍</td><td><span class="over">96</span> 公分</td><td>男性 &lt; 90</td></tr>
+<tr><td class="k">血壓</td><td>123/<span class="over">83</span> mmHg</td><td>&lt; 130/80（2022 年新標準；舊標準 &lt; 140/90）</td></tr>
+</tbody></table></div>
+    <p>新生體檢與家醫科複檢綜合結果：無 B 型、C 型肝炎，非代謝症候群。GPT 偏高的原因由醫師判斷，本作業不推論。</p>
+    </section>
+    <section class="rec-sec" id="rec-2">
+    <h2>二、7 天 Baseline（調整前）</h2>
+    <p><b>期間：</b> 2026/10/08–10/14（開始調整前一週）</p>
+    <div class="tbl-wrap"><table class="rec">
+<thead><tr><th>日期</th><th>iPhone 步數</th><th>前一晚估計入睡（300C）</th><th>當天 00–01 點心率（bpm）</th><th>當天凌晨 1–5 點心率（bpm）</th></tr></thead>
+<tbody>
+<tr><td class="k">10/08</td><td>6,572</td><td>23:30</td><td>57</td><td>57</td></tr>
+<tr><td class="k">10/09</td><td>無資料</td><td>23:20</td><td>58</td><td>57</td></tr>
+<tr><td class="k">10/10</td><td>1,982</td><td>23:40</td><td>58</td><td>57</td></tr>
+<tr><td class="k">10/11</td><td>無資料</td><td>23:15</td><td>57</td><td>58</td></tr>
+<tr><td class="k">10/12</td><td>4,215</td><td>23:35</td><td>62</td><td>60</td></tr>
+<tr><td class="k">10/13</td><td>5,699</td><td>23:00</td><td>59</td><td>61</td></tr>
+<tr><td class="k">10/14</td><td>5,940</td><td>23:50</td><td>57</td><td>57</td></tr>
+</tbody></table></div>
+    <p>（心率為 300C 每 5 分鐘讀值的中位數；估計入睡以 300C 心率從傍晚水準降到睡眠水準的時間推算，平均誤差約 20 分鐘，個別夜晚可能更大。）</p>
+    <h3>干擾因素檢查</h3>
+    <p>這次的改變以飲食為主。步數和睡眠不是要改變的項目，而是用來檢查調整前後的活動量與作息是否相近，避免干擾血糖和 GPT 的判讀：</p>
+    <ul><li><b>活動量：</b> 有資料的 5 天平均 4,882 步；範圍拉長到 9/06–10/14（32 天有資料），平均 5,722 步、中位數 6,171 步；6–8 月平均 5,847 步。iPhone 步數從 6 月起都有紀錄，涵蓋新生體檢之前，可用來檢查調整期間是否因為多走路而改變（見第五節）。</li><li><b>熬夜：</b> 每晚 00–01 點的心率（57–62 bpm）都已接近凌晨的睡眠水準，明顯低於傍晚 19–21 點（67–84 bpm）；估計入睡時間都在 23:00–23:50，沒有熬夜的跡象（10/05–10/14 共 10 晚的午夜心率都是如此，其中 9 晚可估計入睡時間）。調整期間 Apple Watch 紀錄入睡最晚約 00:05，也沒有熬夜。有紀錄的夜晚都沒有熬夜跡象，熬夜的改變不太可能解釋 GPT 的變化；但心率低也可能是躺著還沒睡著，而且新生體檢（9/06）之前沒有睡眠或心率資料，無法判斷當時是否熬夜。</li></ul>
+    <p><b>附註：</b> Apple Watch 從 10/23 才加戴，調整前沒有睡眠紀錄；手環 300C 從 10/05 起有心率紀錄，其心率與 Apple Watch 比對趨勢一致、單次讀值差距不大（見 3.4），因此列入 Baseline；HRV 清醒時不可靠，不列入。也沒有飲食、壓力等人工紀錄。調整前的狀態以 9/06 新生體檢、iPhone 步數與 300C 夜間心率為主。</p>
+    </section>
+    <section class="rec-sec" id="rec-3">
+    <h2>三、Prompt 紀錄與 AI 分析</h2>
+    <h3>3.1 第一次：解讀新生體檢報告（2026/10 月中，Gemini）</h3>
+    <ul><li><b>使用的 AI 工具：</b> Gemini</li><li><b>我給 AI 的內容：</b> 新生體檢的空腹血糖 <span class="over">103</span>、GPT <span class="over">115</span> 及參考值，詢問日常生活可以如何改善。</li><li><b>AI 的建議（整理自 Gemini 回覆）：</b><ol><li><b>進食順序：</b> 先吃蔬菜與豆魚蛋肉，最後吃澱粉，減緩血糖上升。</li><li><b>主食：</b> 白飯減半，部分換成地瓜、糙米、燕麥等全穀雜糧。</li><li><b>蛋白質：</b> 優先選白肉並去皮，部分肉類可換成無糖豆漿、豆腐、毛豆。</li><li><b>少油、少勾芡：</b> 減少油炸物、肥肉、加工食品與勾芡菜色。</li><li><b>飲料與甜食：</b> 戒掉含糖飲料，少吃甜點，改喝白開水或無糖茶。</li><li><b>餐盤比例：</b> 每餐 2 份蔬菜、1 份優質蛋白、1 份全穀雜糧（211 餐盤）。</li><li><b>運動：</b> 每週至少 150 分鐘中等強度有氧運動與 2～3 次肌力訓練；餐後散步 10～15 分鐘。</li><li><b>體重與作息：</b> 體重過重或腹部肥胖者，先以減重 5%～7% 為目標；避免熬夜、過量飲酒與來路不明的保健食品。</li></ol></li><li><b>我的決定：</b> 10/15 起依上述飲食建議開始調整：先吃菜、再吃魚蛋肉、最後吃飯，偶爾以地瓜取代白飯，自助餐白飯只要一半，少吃勾芡類、油炸食物，優先選擇白肉、去皮，飲用開水、無糖豆漿或無糖綠茶。運動的建議沒有採用。</li></ul>
+    <h3>3.2 讓 AI 認識我：只用調整前的資料（依課程範本，Claude）</h3>
+    <p>只提供調整前的去識別化資料（9/06 新生體檢、7 天 Baseline、較長期步數），不含家醫科複檢結果；交給沒有看過其他分析的 AI。</p>
+    <p><b>Prompt：</b></p>
+    <blockquote>你是一位健康生活設計教練。以下是我調整生活習慣「之前」的去識別化資料（7 天 baseline 及健檢）。請先分析我的生活型態，找出 3 個值得注意的模式，再提出 3 個可能改善健康生活的方向。請區分『資料直接觀察到的現象』與『你的推測』，不要進行疾病診斷。<br>健檢：空腹血糖 103 mg/dL（參考值 70–99）；GPT 115 U/L（參考值 10–50）；BMI 27.2；腰圍 96 公分；血壓 123/83。<br>7 天 baseline（手機步數／手環夜間心率）：6,572／57、無資料／57、1,982／57、無資料／58、4,215／60、5,699／61、5,940／57。<br>較長期步數：過去約 3 個月平均每天 5,847 步；健檢後約 5.5 週平均每天 5,722 步。<br>其他：不喝酒、沒有服藥；睡眠時數、手機使用、咖啡因、壓力沒有紀錄。</blockquote>
+    <p><b>AI 回覆：</b></p>
+    <div class="tbl-wrap"><table class="rec">
+<thead><tr><th>模式</th><th>資料直接觀察到的現象</th><th>AI 的推測</th></tr></thead>
+<tbody>
+<tr><td class="k">1. 活動量偏低，健檢後也沒有增加</td><td>有紀錄的 5 天介於 1,982–6,572 步，另 2 天無資料；3 個月平均 5,847 步，健檢後 5.5 週 5,722 步，幾乎沒變</td><td>平常可能多半坐著；健檢結果還沒轉成行動；沒資料的日子可能是沒帶手機</td></tr>
+<tr><td class="k">2. 多項代謝指標同時超出參考範圍</td><td>空腹血糖 103 高於上限 99；GPT 115 約為上限 2.3 倍；BMI 27.2、腰圍 96；血壓 123/83 在一般範圍</td><td>可能和腹部脂肪、肝臟代謝負擔有關；不喝酒、不服藥，較可能和飲食與活動量有關；原因請醫師判讀</td></tr>
+<tr><td class="k">3. 夜間心率大致穩定，但有短暫升高</td><td>多在 57–58 bpm，第 5、6 天升到 60、61，第 7 天回到 57</td><td>可能和晚餐時間、壓力或睡眠有關；缺少紀錄，無法判斷</td></tr>
+</tbody></table></div>
+    <p><b>AI 提出的 3 個方向：</b></p>
+    <ol><li>逐步增加日常步行：每天多走 1,000–2,000 步，例如飯後散步 10–15 分鐘，並隨身帶手機，減少沒有資料的日子。</li><li>調整飲食結構：少喝含糖飲料、少吃精緻澱粉、晚餐提早；以腰圍逐漸下降當作追蹤指標，並依醫師建議回診複查血糖與 GPT。</li><li>補上缺少的紀錄：記錄睡眠時數、咖啡因、晚餐時間和壓力感受。</li></ol>
+    <p><b>我對 AI 分析的判斷：</b></p>
+    <ul><li>方向 2 與 10 月中 Gemini 的建議方向一致（調整飲食），已在執行。</li><li>方向 1 列為下一階段目標。</li><li>方向 3：10/23 起加戴 Apple Watch，已有睡眠紀錄；咖啡因、壓力仍未記錄。</li></ul>
+    <h3>3.3 家醫科複檢後的比較分析（2026/12/03，Claude）</h3>
+    <p>加入 11/16 家醫科複檢與調整期間的資料，請 AI 比較調整前後，以下為整理後的摘要。</p>
+    <p><b>Prompt（資料已去識別化）：</b></p>
+    <blockquote>你是一位健康生活設計教練。以下是我的去識別化資料：新生體檢（空腹血糖 103、GPT 115、BMI 27.2、腰圍 96、血壓 123/83）；家醫科複檢（空腹血糖 101、GPT 76、HbA1c 6.0%）；新生體檢後約 5.5 週開始調整飲食：先從每餐依「菜 → 魚蛋肉 → 飯」的順序進食、偶爾以地瓜取代白飯開始，之後陸續加入自助餐白飯只要一半、少吃勾芡類與油炸食物、優先選擇白肉並去皮、飲用開水、無糖豆漿或無糖綠茶。無飲酒、無用藥；體重自覺無明顯變化，沒有複測。另附調整前後的每日步數與入睡時間，用來檢查活動量與熬夜是否造成干擾，不是這次要改變的項目。請先分析我的生活型態，找出 3 個值得注意的模式，再提出 3 個可能改善健康生活的方向。請區分『資料直接觀察到的現象』與『你的推測』，不要進行疾病診斷。</blockquote>
+    <p><b>AI 回覆摘要：</b></p>
+    <div class="tbl-wrap"><table class="rec">
+<thead><tr><th>模式</th><th>資料直接觀察到的現象</th><th>AI 的推測</th></tr></thead>
+<tbody>
+<tr><td class="k">1</td><td>GPT 115 → 76（-34%），仍高於參考值；空腹血糖 103 → 101；HbA1c 6.0%，只有一次</td><td>GPT 下降與飲食調整的時間一致，但只有兩次檢驗，無法確定因果；血糖只差 2 mg/dL，無法判定是否實質改善</td></tr>
+<tr><td class="k">2</td><td>平均每日步數 5,722（調整前）與 5,516（調整後）；估計入睡約 23:27 與 23:41；無飲酒、無用藥</td><td>就有紀錄的日子來看，活動量相近、沒有明顯熬夜跡象，較不可能解釋 GPT 的變化，但不能完全排除；體重沒有複測，也無法排除</td></tr>
+<tr><td class="k">3</td><td>飲食調整包含進食順序、主食份量、食物與飲料選擇（自述），在同一段期間進行</td><td>即使 GPT 下降與飲食有關，也無法分辨是哪一項調整的影響</td></tr>
+</tbody></table></div>
+    <p><b>AI 提出的 3 個方向：</b></p>
+    <ol><li>把飲食調整維持下去，以每餐都做得到的進食順序為優先。</li><li>增加日常活動量：步數長期平均約 5,800 步，可設定小目標逐步增加。</li><li>約 3 個月後（2027 年 2 月中）再驗 HbA1c 與 GPT（自 11/16 起算），追蹤後續變化。</li></ol>
+    <p><b>我對 AI 分析的判斷：</b> 方向 1 採用，長期維持進食順序；方向 3 採用；方向 2 列為下一階段目標。</p>
+    <h3>3.4 輔助分析：我的穿戴裝置可信嗎？</h3>
+    <p>起因：300C App 顯示的疲勞指數常和我的感受不一致。這個指數無法匯出、也沒有歷史紀錄，無法直接檢查，所以我加戴 Apple Watch，請 AI 比較兩支裝置（逐筆比較為 10/25–11/25，共 32 天；部分 HRV 分析使用更長期間的資料），並請另一個 AI（Codex）在未看過結論的情況下獨立重做（盲測）。</p>
+    <ul><li><b>心率：</b> 兩者趨勢高度一致，可互相印證。</li><li><b>血氧：</b> 以 ±2 個百分點為門檻，兩者都顯示整月穩定，但 300C 讀值整體高約 2 個百分點，且讀數幾乎固定不變。</li><li><b>HRV：</b> 300C 睡眠中以心跳間隔自算的 RMSSD，與 Apple 只有中度相關，且約高 24%；清醒時多半受到心跳偵測誤差造成的雜訊所影響，因此都不採用。佐證如下：<ol><li><b>高低方向相反：</b> 一般而言 HRV 在睡眠中（尤其非快速動眼期）較高、白天活動時較低。Apple 符合（夜間約 24–27、白天約 15–19）；300C 白天反而較高，連手環自己顯示的分數也是（白天 80–83、夜間約 70）。</li><li><b>雜訊特徵：</b> 300C 白天的心跳間隔呈「一長一短」交替，統計特徵和純雜訊幾乎相同；睡眠中則沒有。</li><li><b>同時量測對不上：</b> 睡眠中兩者相關 0.62（36 筆品質合格的紀錄）；清醒時幾乎無關，300C 高約 2.4–3.3 倍。</li><li><b>實例：</b> 10/29 下午，心跳間隔出現一長一短的跳動（推測是一拍偵測偏晚、下一拍偏早），就把 300C 的 HRV 拉高到約 50，同時段 Apple 約 15。</li></ol></li><li><b>誤差可能的原因：</b> 動作和裝置都有影響，現有資料無法區分各占多少。<ul><li><b>動作：</b> 手環用光學感測判斷心跳，手腕活動時容易抓偏時間點。和同時段的 Apple Watch 相比，300C 的 HRV 在睡眠中約 1.2 倍、清醒沒有走動時約 2.4 倍、清醒活動時約 3.3 倍，動得越多差距越大。</li><li><b>裝置：</b> 同時段的 Apple Watch 沒有這麼明顯的雜訊，表示 300C 可能較難排除動作干擾。</li><li><b>心率仍可參考：</b> 心率是多次心跳的平均，誤差大致抵消；HRV 看的是相鄰兩拍的細微差距，容易被誤差蓋過。</li></ul></li><li><b>手環自己的 HRV 分數：</b> 廠商沒有公開算法。我們用常見的換算公式 20 × ln(RMSSD) 推算 216 筆手環紀錄，只有 17% 和手環分數相差在 1 分以內，表示手環另有未公開的處理方式，因此不直接拿來和 Apple Watch 比較。</li><li><b>另外發現：</b> 300C 把低於 60 的心率一律標成「緊急」，平均每天約 52 筆，約 93% 出現在 00:00–06:59。</li><li><b>疲勞指數：</b> 如果它是由白天的 HRV 換算的，就會受上述雜訊影響，可能是和我的感受對不上的原因；但這只是推測，無法證實。</li></ul>
+    <p class="callout"><b>結論：</b> 手環的心率可以參考；手環的 HRV 不採用。</p>
+    </section>
+    <section class="rec-sec" id="rec-4">
+    <h2>四、14 天行動紀錄</h2>
+    <p><b>期間：</b> 2026/11/02–11/15（11/16 家醫科複檢前 14 天）<br><b>飲食：</b> 依「菜 → 魚蛋肉 → 飯」的順序進食，偶爾以地瓜取代米飯；其他飲食調整：自助餐白飯只要一半；少吃勾芡類、油炸食物；優先選擇白肉、去皮；飲用開水、無糖豆漿或無糖綠茶。<br><b>睡眠、步數、靜息心率：</b> Apple Watch 與 iPhone 自動紀錄，用來檢查干擾因素，不是改變的項目。</p>
+    <div class="tbl-wrap"><table class="rec">
+<thead><tr><th>日期</th><th>進食順序</th><th>入睡</th><th>起床</th><th>睡眠（小時）</th><th>iPhone 步數</th><th>靜息心率（bpm）</th></tr></thead>
+<tbody>
+<tr><td class="k">11/02</td><td>大致依序</td><td>11/01 23:56</td><td>06:28</td><td>6.2</td><td>4,283</td><td>66</td></tr>
+<tr><td class="k">11/03</td><td>大致依序</td><td>11/02 23:58</td><td>06:34</td><td>6.2</td><td>6,669</td><td>62</td></tr>
+<tr><td class="k">11/04</td><td>大致依序</td><td>11/03 23:27</td><td>06:35</td><td>6.4</td><td>6,268</td><td>63</td></tr>
+<tr><td class="k">11/05</td><td>大致依序</td><td>11/04 23:29</td><td>06:11</td><td>6.4</td><td>5,566</td><td>63</td></tr>
+<tr><td class="k">11/06</td><td>大致依序</td><td>11/05 23:20</td><td>06:24</td><td>6.4</td><td>6,378</td><td>67</td></tr>
+<tr><td class="k">11/07</td><td>大致依序</td><td>11/06 23:54</td><td>06:06</td><td>5.3</td><td>3,130</td><td>72</td></tr>
+<tr><td class="k">11/08</td><td>大致依序</td><td>11/07 23:18</td><td>06:39</td><td>6.8</td><td>無資料</td><td>75</td></tr>
+<tr><td class="k">11/09</td><td>大致依序</td><td>11/08 23:50</td><td>06:32</td><td>6.4</td><td>3,910</td><td>69</td></tr>
+<tr><td class="k">11/10</td><td>大致依序</td><td>11/09 23:45</td><td>06:29</td><td>6.2</td><td>4,927</td><td>68</td></tr>
+<tr><td class="k">11/11</td><td>大致依序</td><td>11/10 23:38</td><td>06:33</td><td>6.6</td><td>5,478</td><td>69</td></tr>
+<tr><td class="k">11/12</td><td>大致依序</td><td>11/12 00:00</td><td>06:17</td><td>5.9</td><td>4,029</td><td>72</td></tr>
+<tr><td class="k">11/13</td><td>大致依序</td><td>11/13 00:03</td><td>06:21</td><td>5.6</td><td>5,894</td><td>66</td></tr>
+<tr><td class="k">11/14</td><td>大致依序</td><td>11/13 23:29</td><td>06:29</td><td>6.4</td><td>無資料</td><td>65.5</td></tr>
+<tr><td class="k">11/15</td><td>大致依序</td><td>11/14 22:52</td><td>06:01</td><td>6.6</td><td>無資料</td><td>無資料</td></tr>
+</tbody></table></div>
+    <ul><li>14 晚平均約 23:39 入睡、06:24 起床，睡約 6.2 小時；有資料的 11 天平均 5,139 步；有資料的 13 天靜息心率平均 67.5 bpm（同日多筆取平均）。</li><li>「無資料」表示當天未攜帶手機或未產生紀錄，不代表步數為 0。</li></ul>
+    </section>
+    <section class="rec-sec" id="rec-5">
+    <h2>五、Before／After</h2>
+    <div class="tbl-wrap"><table class="rec">
+<thead><tr><th>指標</th><th>Before</th><th>After</th><th>變化</th><th>判讀</th></tr></thead>
+<tbody>
+<tr><td class="k">GPT（U/L）</td><td><span class="over">115</span>（9/06）</td><td><span class="over">76</span>（11/16）</td><td>-39（-34%）</td><td>明顯下降，仍高於參考值（≤ 50）</td></tr>
+<tr><td class="k">空腹血糖（mg/dL）</td><td><span class="over">103</span>（9/06）</td><td><span class="over">101</span>（11/16）</td><td>-2</td><td>差距很小，無法判定是否實質改善</td></tr>
+<tr><td class="k">HbA1c</td><td>無</td><td><span class="over">6.0%</span>（11/16）</td><td>—</td><td>只有一次，沒有調整前的數值可比，不能當成果</td></tr>
+<tr><td class="k">每日步數（iPhone）</td><td>5,722（9/06–10/14）</td><td>5,516（10/15–11/16）</td><td>-206</td><td>干擾因素檢查：有紀錄日的平均步數相近，活動量沒有明顯改變</td></tr>
+<tr><td class="k">體重／BMI／腰圍</td><td>BMI <span class="over">27.2</span>、腰圍 <span class="over">96</span>（9/06 新生體檢）</td><td>體重自覺無明顯變化；BMI、腰圍未複測</td><td>—</td><td>調整後無量測值</td></tr>
+<tr><td class="k">飲酒、用藥</td><td>無</td><td>無</td><td>—</td><td>排除這兩項影響</td></tr>
+<tr><td class="k">熬夜</td><td>沒有熬夜跡象（10/05–10/14，300C 心率）</td><td>沒有晚睡紀錄（入睡最晚約 00:05，Apple Watch）</td><td>—</td><td>干擾因素檢查：前後都沒有熬夜跡象；不代表沒有其他睡眠問題；9/06 之前無資料</td></tr>
+<tr><td class="k">夜間心率（300C，凌晨 1–5 時）</td><td>58.1（10/08–10/14）</td><td>57.1（11/02–11/15）</td><td>-1.0</td><td>干擾因素檢查：平均差約 1 bpm，在每日波動範圍內</td></tr>
+<tr><td class="k">B、C 型肝炎；代謝症候群</td><td>新生體檢與家醫科複檢綜合：皆無</td><td></td><td>—</td><td>背景資訊，不作為成果</td></tr>
+</tbody></table></div>
+    <p><b>總結：</b> GPT 明顯下降，時間上與飲食調整一致。同期有紀錄日的平均步數相近，有紀錄的夜晚沒有熬夜跡象，也沒有飲酒或用藥，這些因素較不可能解釋 GPT 的變化。但只有兩次檢驗，體重、腰圍也沒有複測，無法確定下降就是飲食造成的。空腹血糖只差 2 mg/dL，差距很小。</p>
+    </section>
+    <section class="rec-sec" id="rec-6">
+    <h2>六、AI 錯誤案例</h2>
+    <p>以下都是這次分析過程中真實發生的錯誤，以及後來怎麼發現、怎麼更正：</p>
+    <ol><li><b>AI 把血氧判為「兩裝置不一致」，我沒有接受。</b><br>AI 用相關係數比較兩裝置血氧，得到「無關」，就判定不一致。我提出：兩支裝置的血氧整個月都很平穩，這不就是一致嗎？AI 重新檢查後確認，兩條線變化都很小時，相關係數很難判讀，改用「兩者是否都判定穩定」的方法後，結論更正為「趨勢一致」。</li><li><b>AI 一開始說兩裝置「從未同時量測 HRV」。</b><br>AI 只看了 Apple 的其中一種 HRV 紀錄，就下了這個結論。後來發現 Apple 另有每 5 分鐘一筆的紀錄，主分析期間 102 次有效量測中，有 93 次其實是同時量的，結論因此更正：睡眠中兩者中度相關（300C 約高 24%）。</li><li><b>AI 的資料清理方法本身有錯。</b><br>第一版清理心跳間隔時，一次誤刪會引發連鎖誤刪，導致它誤判「手環白天每次要剔除 42 個異常值」。改正方法後，連鎖誤刪的情形消失，剔除的數量大幅減少。</li><li><b>分析方法不同，AI 的結論也不同。</b><br>請 Codex 在沒看過結論的情況下獨立分析。不分睡眠、清醒時，它的整體結果和原本分析一致（兩裝置 HRV 不一致）；但它沒有把睡眠和清醒分開，所以沒有看出睡眠中的 HRV 其實有中度相關，而這一點目前也還沒有經過獨立驗證。這讓我知道，AI 的結論會受分析方法影響，不能只聽一個 AI 的說法。</li><li><b>AI 用舊標準判斷血壓。</b><br>AI 說血壓 123/83「在一般範圍」，但台灣高血壓學會與心臟學會已在 2022 年把高血壓標準從 140/90 下修至 130/80 mmHg。依新標準，舒張壓 <span class="over">83</span> 已達高血壓範圍；但單次量測不能確診，需由醫師判讀。</li></ol>
+    </section>
+    <section class="rec-sec" id="rec-7">
+    <h2>七、加分題</h2>
+    <p><b>AI 告訴我什麼，是我以前不知道的？</b></p>
+    <ul><li>我同時戴兩支裝置，原本以為即使數字有差異，趨勢也應該是相同的。AI 發現手環白天量到的 HRV 多半受雜訊影響（白天反而比睡覺時高，方向和生理相反），血氧讀數也幾乎固定不變；這可能也是手環疲勞指數和我的感受對不上的原因（推測）。</li></ul>
+    <p><b>AI 哪一次是錯的，而我沒有接受它？</b></p>
+    <ul><li>血氧「不一致」的判斷（見第六節第 1 點）：是我看出兩支裝置其實都顯示穩定，請 AI 修正。</li></ul>
+    </section>
+    <section class="rec-sec" id="rec-8">
+    <h2>八、個人反思</h2>
+    <ul><li>這次把新生體檢與家醫科複檢報告、手機步數與手錶紀錄放在一起比對，確認了調整前後的平均步數相近、有紀錄的夜晚沒有熬夜跡象，也找出哪些數據可以下結論、哪些不行。</li><li>AI 在分析過程中也會出錯，甚至往來幾回對話後，AI 還自己發現自己出錯，所以最後還是要由人進行把關。</li><li>GPT 下降較為明顯，但只有兩次檢驗，不足以證明因果關係。</li><li>下一步：維持進食順序、逐步增加步數，約 3 個月後再驗 HbA1c 與 GPT。疾病判斷與治療交給醫師。</li></ul>
+    </section>
+  </div>
+  <!-- RECORD:END -->
+</section>
+
+<!-- ============ 資料集 ============ -->
+<section id="dataset" class="view record dataset" role="tabpanel" aria-labelledby="tab-dataset" hidden>
+  <!-- DATASET:BEGIN（由 sync_record.js 自 05_資料集.md 產生，請勿手改） -->
+  <div class="sheet record-sheet">
+    <header class="sheet-head">
+      <h1>資料集</h1>
+      <p>說明本作業使用的原始資料、預處理方式與預處理後的資料。</p>
+      <p>時間一律為台灣時間（UTC+8）。</p>
+    </header>
+    <nav class="rec-toc" aria-label="章節">
+      <button type="button" data-target="ds-1">原始資料</button>
+      <button type="button" data-target="ds-2">預處理方式</button>
+      <button type="button" data-target="ds-3">預處理後的資料</button>
+    </nav>
+    <section class="rec-sec" id="ds-1">
+    <h2>一、原始資料</h2>
+    <h3>1.1 檢驗報告</h3>
+    <div class="tbl-wrap"><table class="rec">
+<thead><tr><th>項目</th><th>新生體檢（2026/09/06）</th><th>家醫科複檢（2026/11/16）</th><th>參考值</th></tr></thead>
+<tbody>
+<tr><td class="k">空腹血糖</td><td><span class="over">103</span> mg/dL</td><td><span class="over">101</span> mg/dL</td><td>70–99</td></tr>
+<tr><td class="k">GPT</td><td><span class="over">115</span> U/L</td><td><span class="over">76</span> U/L</td><td>10–50</td></tr>
+<tr><td class="k">HbA1c</td><td>—</td><td><span class="over">6.0%</span></td><td>&lt; 5.7</td></tr>
+<tr><td class="k">BMI</td><td><span class="over">27.2</span></td><td>—</td><td>≥ 18.5 且 &lt; 24</td></tr>
+<tr><td class="k">腰圍</td><td><span class="over">96</span> 公分</td><td>—</td><td>男性 &lt; 90</td></tr>
+<tr><td class="k">血壓</td><td>123/<span class="over">83</span> mmHg</td><td>—</td><td>&lt; 130/80（2022 年新標準；舊標準 &lt; 140/90）</td></tr>
+<tr><td class="k">B、C 型肝炎；代謝症候群</td><td>兩次綜合結果：無 B、C 型肝炎，非代謝症候群</td><td></td><td>—</td></tr>
+</tbody></table></div>
+    <p>來源為紙本檢驗報告，手動抄錄；「—」表示該次沒有這一項。</p>
+    <h3>1.2 Apple 健康匯出檔</h3>
+    <p>匯出時間 2026/11/29 21:32，XML 檔約 50 MB。</p>
+    <div class="tbl-wrap"><table class="rec">
+<thead><tr><th>資料</th><th>來源裝置</th><th>筆數</th><th>時間範圍</th><th>本作業用途</th></tr></thead>
+<tbody>
+<tr><td class="k">步數</td><td>iPhone</td><td>5,383</td><td>2025/11/24–2026/11/29</td><td>活動量（取 6/01–11/29）</td></tr>
+<tr><td class="k">步數</td><td>Apple Watch</td><td>2,658</td><td>2026/10/24–11/29</td><td>不使用（避免與 iPhone 重複計算）</td></tr>
+<tr><td class="k">心率</td><td>Apple Watch</td><td>13,410</td><td>2026/10/23–11/29</td><td>兩裝置比較</td></tr>
+<tr><td class="k">血氧</td><td>Apple Watch</td><td>789</td><td>2026/10/23–11/29</td><td>兩裝置比較</td></tr>
+<tr><td class="k">HRV（SDNN）</td><td>Apple Watch</td><td>7,417</td><td>2026/10/23–11/29</td><td>兩裝置比較、換算核對</td></tr>
+<tr><td class="k">HRV（RMSSD）</td><td>Apple Watch</td><td>7,038</td><td>2026/10/23–11/29</td><td>兩裝置比較、海報 HRV 圖</td></tr>
+<tr><td class="k">睡眠階段</td><td>Apple Watch</td><td>1,227（核心 531、深層 108、快速動眼 252、清醒 336）</td><td>2026/10/24–11/29</td><td>入睡、起床、睡眠時數；校正入睡估計</td></tr>
+<tr><td class="k">靜息心率</td><td>Apple Watch</td><td>38</td><td>2026/10/23–11/29</td><td>14 天行動紀錄</td></tr>
+</tbody></table></div>
+    <h3>1.3 手環 300C 匯出檔</h3>
+    <p>完整匯出，檔案涵蓋 2026/10/05–11/29。其中 11/29 的心率、血氧、心跳間隔等讀值與 11/28 同一時刻完全相同，和 Apple Watch 比對後也以 11/28 較符合，因此視 11/29 為重複資料，分析時排除；下表為原始匯出的筆數。</p>
+    <div class="tbl-wrap"><table class="rec">
+<thead><tr><th>資料</th><th>筆數</th><th>時間範圍</th><th>頻率</th><th>本作業用途</th></tr></thead>
+<tbody>
+<tr><td class="k">心率</td><td>11,870</td><td>10/05 21:20–11/29 21:35（56 天）</td><td>通常每 5 分鐘，有缺漏</td><td>夜間心率、入睡估計、熬夜檢查、兩裝置比較</td></tr>
+<tr><td class="k">血氧</td><td>12,044</td><td>10/05 21:20–11/29 21:35（56 天）</td><td>通常每 5 分鐘，有缺漏</td><td>兩裝置比較</td></tr>
+<tr><td class="k">心跳間隔與 HRV 顯示值</td><td>222 筆，共 80,218 拍</td><td>10/05–11/29（56 天中 50 天有資料）</td><td>原則上每天 02、06、10、14、18、22 時各量約 5 分鐘；另有 4 筆不在固定時段</td><td>HRV 分析</td></tr>
+<tr><td class="k">估算血壓</td><td>11,789</td><td>10/05–11/29</td><td>每 5 分鐘</td><td>不使用（非實際量測值）</td></tr>
+<tr><td class="k">體溫</td><td>774</td><td>11/25–11/29</td><td>每 5 分鐘</td><td>不使用（調整前沒有資料）</td></tr>
+</tbody></table></div>
+    <p>另有一份較早的匯出（10/25–11/25），與完整匯出重疊的部分逐筆相同。</p>
+    </section>
+    <section class="rec-sec" id="ds-2">
+    <h2>二、預處理方式</h2>
+    <ol><li><b>去識別化：</b> 交給外部 AI（Codex）審閱或盲測的資料，刪除姓名、裝置名稱與紀錄編號；給 AI 的 Prompt 不含姓名、身分證號與檢驗機構。</li><li><b>時間對齊：</b> 兩裝置比較時，Apple 有起訖時間的紀錄以起訖的中點代表該筆時間。</li><li><b>步數：</b> 只取 iPhone 的步數，逐日加總；沒有紀錄的日子記為「無資料」，不補 0；平均與中位數只用有資料的日子計算。</li><li><b>睡眠：</b> 只取睡眠階段（核心、深層、快速動眼）；每一晚以起床的日期表示（例如 11/02 指 11/01 晚上到 11/02 早上），合併重疊的區段；取最早入睡、最後醒來與總睡眠分鐘；總睡眠不到 2 小時的夜晚不列入。</li><li><b>靜息心率：</b> 使用 Apple 每日的靜息心率，以紀錄的開始日期歸日；同一天有多筆時取平均。</li><li><b>300C 夜間心率：</b> 凌晨 1–5 時每 5 分鐘讀值的中位數；每晚至少要有 36 筆（3 小時）才列入。</li><li><b>300C 心跳間隔清理與 HRV：</b> 只用 100 拍以上的紀錄（222 筆中 220 筆；再排除重複的 11/29，共 218 筆）；剔除 300–2000 毫秒以外的間隔，以及與前後各 5 拍中位數相差超過 20% 的間隔；只用相鄰兩拍都合格的差值計算 RMSSD。比較手環 HRV 顯示值或兩裝置 HRV 時，另排除顯示值為「--」的紀錄；只計算 RMSSD 時不排除。核對用的 Apple 心跳資料先排除缺拍，再用相同規則剔除。另以更嚴格的門檻（相差超過 10%、5%）重算並與同時段 Apple 比對：300C 幾乎沒有極端異常的間隔（現行規則剔除的拍數，中位數為 0.3%，最多 5.2%），清醒時的誤差推測來自每拍偵測時間的小幅偏移，剔除後沒有實質改善；門檻嚴到 5% 時雖然數值接近 Apple，但清醒時會剔除約四分之一的拍數，而且數值與心率高度相關，可能只是反映心率，因此維持 20%。</li><li><b>入睡時間估計：</b> 每一晚以入睡當晚的日期表示。傍晚參考心率取當晚 19–21 時的中位數，睡眠參考心率取隔天 01–04 時的中位數；門檻＝睡眠參考＋0.3 ×（傍晚參考－睡眠參考）。從 20:00 起，30 分鐘滾動中位數第一次低於門檻、且之後 60 分鐘都低於門檻的時間點，即為估計入睡；該時間點前 45 分鐘須有至少 6 筆讀值且中位數高於門檻（實際觀察到由高轉低），否則視為資料缺口，不估計。以 Apple Watch 睡眠紀錄校正（10/23–11/10，6 晚）並驗證（11/11–11/28，4 晚），平均誤差約 20 分鐘。10/23 以後 300C 晚間常有資料缺口，若只用 14 天行動紀錄的 14 晚（11/01–11/14 晚上）只有 3 晚可估計，因此調整後的比較期間放寬為 10/15–11/15，和夜間心率的比較期間不同。</li><li><b>兩裝置比較：</b> 主分析期間 10/25–11/25（32 天），兩裝置都只取期間內的紀錄；心率以 300C 每筆讀值為準，配對時間中點相差 60 秒以內、或起訖區間涵蓋該時間的 Apple 紀錄，取中點最近的一筆；血氧以 Apple 每筆讀值為準，配對前後 5 分鐘內最近的 300C 讀值；HRV 先排除手環顯示值缺漏的紀錄，保留同一小時兩裝置都有資料者（105 筆中 102 筆），再找與 Apple 5 分鐘 RMSSD 紀錄時間重疊者（93 筆）。海報的 HRV 圖改用兩裝置同時配戴的 10/23–11/28。</li><li><b>檢驗值：</b> 由報告手動抄錄；BMI、腰圍與血壓為新生體檢的數值。</li></ol>
+    </section>
+    <section class="rec-sec" id="ds-3">
+    <h2>三、預處理後的資料</h2>
+    <div class="tbl-wrap"><table class="rec">
+<thead><tr><th>資料</th><th>期間</th><th>有效筆數</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td class="k">iPhone 步數</td><td>6/01–11/29</td><td>182 天中 153 天有資料</td><td>平均每天約 5,800 步</td></tr>
+<tr><td class="k">iPhone 步數</td><td>6–8 月</td><td>78 天</td><td>平均 5,847 步</td></tr>
+<tr><td class="k">iPhone 步數</td><td>9/06–10/14（調整前）</td><td>32 天</td><td>平均 5,722 步，中位數 6,171 步</td></tr>
+<tr><td class="k">iPhone 步數</td><td>10/08–10/14（7 天 Baseline）</td><td>5 天</td><td>平均 4,882 步</td></tr>
+<tr><td class="k">iPhone 步數</td><td>10/15–11/16（調整後）</td><td>25 天</td><td>平均 5,516 步</td></tr>
+<tr><td class="k">iPhone 步數</td><td>11/02–11/15（14 天行動紀錄）</td><td>11 天</td><td>平均 5,139 步</td></tr>
+<tr><td class="k">Apple Watch 睡眠</td><td>10/24–11/16</td><td>24 晚</td><td>平均 23:40 入睡、06:23 起床、睡 6.3 小時</td></tr>
+<tr><td class="k">Apple Watch 睡眠</td><td>11/02–11/15</td><td>14 晚</td><td>平均 23:39 入睡、06:24 起床、睡 6.2 小時</td></tr>
+<tr><td class="k">Apple Watch 靜息心率</td><td>11/02–11/15</td><td>13 天</td><td>平均 67.5 bpm</td></tr>
+<tr><td class="k">300C 夜間心率</td><td>10/08–10/14</td><td>7 晚</td><td>平均 58.1 bpm</td></tr>
+<tr><td class="k">300C 夜間心率</td><td>11/02–11/15</td><td>14 晚</td><td>平均 57.1 bpm</td></tr>
+<tr><td class="k">300C 估計入睡</td><td>10/05–10/14</td><td>10 晚中 9 晚可估計</td><td>平均 23:27</td></tr>
+<tr><td class="k">300C 估計入睡</td><td>10/15–11/15</td><td>32 晚中 11 晚可估計</td><td>平均 23:41</td></tr>
+<tr><td class="k">300C HRV（自算 RMSSD）</td><td>10/05–11/28</td><td>218 筆</td><td>用於日內高低比較與換算核對</td></tr>
+<tr><td class="k">兩裝置 HRV 同時量測</td><td>10/25–11/25</td><td>102 次有效量測中 93 次時間重疊</td><td>用於同時量測比較</td></tr>
+<tr><td class="k">兩裝置心率配對</td><td>10/25–11/25</td><td>4,976 對</td><td>用於心率一致性比較</td></tr>
+<tr><td class="k">兩裝置血氧配對</td><td>10/25–11/25</td><td>652 對</td><td>用於血氧一致性比較</td></tr>
+<tr><td class="k">300C「緊急」標記</td><td>10/05–11/28</td><td>2,848 筆</td><td>平均每天約 52 筆，約 93% 在 00:00–06:59</td></tr>
+</tbody></table></div>
+    </section>
+  </div>
+  <!-- DATASET:END -->
+</section>
+</main>
+
+<div class="tooltip" id="tip" role="status" aria-live="polite" hidden></div>
+<script src="app.js?v=82"></script>
+</body>
+</html>
